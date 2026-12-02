@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archive — Some Times</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,600;0,700;0,900;1,300;1,400;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>
+  try {
+    var t = localStorage.getItem('some-times-theme');
+    if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="topbar">
+      <span><a href="index.html">← Today&rsquo;s paper</a></span>
+      <span>Some Times</span>
+      <button class="theme-btn" id="theme-toggle" type="button">Dark mode</button>
+    </div>
+    <div class="masthead">
+      <h1><span class="the">The</span> Some Times</h1>
+      <p class="tagline">The archive — every edition, newest first.</p>
+    </div>
+    <nav class="nav"><a href="index.html">Today</a><a href="archive.html">Archive</a></nav>
+  </header>
+  <main class="paper">
+    <ul class="archive-list" id="archive-list"><li>Loading archive&hellip;</li></ul>
+  </main>
+  <footer class="site-footer">
+    <div class="cols">
+      <div><h3>Some Times</h3><p>A daily newspaper-style page. The homepage always shows the latest edition.</p></div>
+      <div><h3>Sections</h3><p>Politics · Crime · Defence<br>Space &amp; Tech · International<br>Business · YouTube</p></div>
+      <div><h3>Today</h3><p><a href="index.html">Back to today&rsquo;s paper →</a></p></div>
+    </div>
+  </footer>
+</div>
+<script>
+  (function () {
+    var toggle = document.getElementById('theme-toggle');
+    function setTheme(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      try { localStorage.setItem('some-times-theme', t); } catch (e) {}
+      if (toggle) toggle.textContent = t === 'dark' ? 'Light mode' : 'Dark mode';
+    }
+    if (toggle) {
+      toggle.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? 'Light mode' : 'Dark mode';
+      toggle.addEventListener('click', function () { setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); });
+    }
+    fetch('data/archive.json').then(function (r) { return r.json(); }).then(function (list) {
+      var el = document.getElementById('archive-list');
+      el.innerHTML = list.slice().reverse().map(function (d) {
+        var pretty = new Date(d.date + 'T12:00:00').toLocaleDateString('en-IN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+        return '<li><a href="index.html?date=' + d.date + '">' + pretty + '</a> — ' + (d.title || 'Daily edition') + '</li>';
+      }).join('');
+    }).catch(function () {
+      document.getElementById('archive-list').innerHTML = '<li>No editions listed yet.</li>';
+    });
+  })();
+</script>
+</body>
+</html>

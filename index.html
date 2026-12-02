@@ -1,9 +1,82 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
-<title></title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Some Times — Wednesday, December 2, 2026</title>
+<meta name="description" content="Some Times — a daily newspaper-style news page. Today’s news on the homepage, previous days in the archive.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,600;0,700;0,900;1,300;1,400;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>
+  // Theme before paint, so there is no flash.
+  try {
+    var t = localStorage.getItem('some-times-theme');
+    if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+</script>
 </head>
 <body>
+<div class="wrap">
+
+  <!-- STATIC HEADER — edit this file to change the masthead. Daily news does not touch it. -->
+  <header>
+    <div class="topbar">
+      <span class="date" id="masthead-date">Wednesday, December 2, 2026</span>
+      <span>Vol. I — No. 1</span>
+      <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle light and dark mode">Dark mode</button>
+    </div>
+    <div class="masthead">
+      <h1><span class="the">The</span> Some Times</h1>
+      <p class="tagline">All the news that fits on one page — read it like a paper, not a feed.</p>
+      <div class="dateline">
+        <span>New Delhi · India</span>
+        <span id="edition-line">Today&rsquo;s edition — December 2, 2026</span>
+        <span>Free to read</span>
+      </div>
+    </div>
+    <nav class="nav" aria-label="Sections">
+      <a href="#lead">Lead</a>
+      <a href="#lead">Politics</a>
+      <a href="#lead">Defence</a>
+      <a href="#lead">Space &amp; Tech</a>
+      <a href="#lead">Business</a>
+      <a href="#lead">International</a>
+      <a href="archive.html">Archive</a>
+    </nav>
+  </header>
+
+  <!-- DAILY NEWS ONLY — loaded from news/YYYY-MM-DD.html. Nothing else here is regenerated daily. -->
+  <main class="paper" id="news">
+    <p style="text-align:center; color: var(--muted);">Loading today&rsquo;s paper&hellip;</p>
+    <noscript>
+      <p style="text-align:center;">JavaScript is off, so the paper can&rsquo;t load here. Read today&rsquo;s edition directly: <a href="news/2026-12-02.html">news/2026-12-02.html</a></p>
+    </noscript>
+  </main>
+
+  <!-- STATIC FOOTER -->
+  <footer class="site-footer">
+    <div class="cols">
+      <div>
+        <h3>Some Times</h3>
+        <p>A daily newspaper-style page. The homepage always shows the latest edition. Previous editions live in the <a href="archive.html">archive</a>.</p>
+        <p class="source">Summaries are 1–2 lines, in the style of the daily WhatsApp brief. Sources are linked under each story. No editorialising.</p>
+      </div>
+      <div>
+        <h3>Sections</h3>
+        <p>Politics · Crime · Defence<br>Space &amp; Tech · International<br>Business · YouTube</p>
+      </div>
+      <div>
+        <h3>Today</h3>
+        <p><a href="archive.html">All previous editions →</a></p>
+        <p class="source">Built as static files on GitHub Pages. Header, footer and CSS are shared — only the daily news file changes.</p>
+      </div>
+    </div>
+  </footer>
+
+</div>
+<script src="script.js"></script>
 </body>
 </html>
