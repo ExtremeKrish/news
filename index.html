@@ -5,10 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Some Times — Wednesday, December 2, 2026</title>
 <meta name="description" content="Some Times — a daily newspaper-style news page. Today’s news on the homepage, previous days in the archive.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<!-- <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,600;0,700;0,900;1,300;1,400;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+ -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,200..900;1,200..900&family=Cutive+Mono&family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
+ <link rel="stylesheet" href="style.css">
 <script>
   // Theme before paint, so there is no flash.
   try {
@@ -25,16 +30,24 @@
   <header>
     <div class="topbar">
       <span class="date" id="masthead-date">Wednesday, December 2, 2026</span>
-      <span>Vol. I — No. 1</span>
-      <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle light and dark mode">Dark mode</button>
+      <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle light and dark mode">
+
+<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+  <path d="M0 0h24v24H0z" fill="none" />
+  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="4.75" stroke-width="1.5" />
+    <path stroke-width="2" d="M12 3.75h.01m5.82 2.42h.01M20.25 12h.01m-2.43 5.83h.01M12 20.25h.01m-5.84-2.42h.01M3.75 12h.01m2.41-5.83h.01" />
+  </g>
+</svg>
+
+      </button>
     </div>
     <div class="masthead">
-      <h1><span class="the">The</span> Some Times</h1>
+      <h1><span class="the">The</span> Short Times</h1>
       <p class="tagline">All the news that fits on one page — read it like a paper, not a feed.</p>
       <div class="dateline">
         <span>New Delhi · India</span>
         <span id="edition-line">Today&rsquo;s edition — December 2, 2026</span>
-        <span>Free to read</span>
       </div>
     </div>
     <nav class="nav" aria-label="Sections">
@@ -60,7 +73,7 @@
   <footer class="site-footer">
     <div class="cols">
       <div>
-        <h3>Some Times</h3>
+        <h3>Short Times</h3>
         <p>A daily newspaper-style page. The homepage always shows the latest edition. Previous editions live in the <a href="archive.html">archive</a>.</p>
         <p class="source">Summaries are 1–2 lines, in the style of the daily WhatsApp brief. Sources are linked under each story. No editorialising.</p>
       </div>

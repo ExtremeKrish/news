@@ -33,12 +33,20 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: "Crimson Pro", Georgia, "Times New Roman", serif;
-  font-weight: 300;
+
+  font-weight: 400;
   font-size: 19px;
   line-height: 1.55;
 }
 a { color: inherit; }
+p {
+  margin: 12px 0 8px 0;
+}
 img, svg { max-width: 100%; display: block; }
+
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
 
 .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
 
@@ -53,16 +61,25 @@ img, svg { max-width: 100%; display: block; }
 .topbar .date { font-weight: 600; color: var(--ink); }
 .theme-btn {
   font-family: inherit; font-size: 14px; letter-spacing: .08em; text-transform: uppercase;
-  background: transparent; color: var(--ink); border: 1px solid var(--rule);
+  background: transparent; color: var(--ink); 
+  /*border: 1px solid var(--rule);*/
+  border: none;
   padding: 6px 12px; cursor: pointer; border-radius: 999px;
 }
-.theme-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+.theme-toggle:active {
+  opacity: 0.7;
+  transform: scale(0.95);
+}
+
+/*.theme-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }*/
 
 /* ---------- Masthead ---------- */
 .masthead { text-align: center; padding: 18px 0 10px; border-bottom: 3px double var(--rule); }
 .masthead h1 {
-  font-weight: 900; font-size: clamp(56px, 11vw, 110px); line-height: .95;
+  font-weight: 600; font-size: clamp(56px, 7vw, 100px); line-height: .95;
   margin: 6px 0 4px; letter-spacing: -.02em;
+  font-family: "EB Garamond", serif;
 }
 .masthead h1 .the { font-weight: 400; font-style: italic; font-size: .55em; vertical-align: .18em; }
 .masthead .tagline {
@@ -86,6 +103,7 @@ img, svg { max-width: 100%; display: block; }
 .kicker {
   font-size: 13px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
   color: var(--accent); margin: 0 0 6px;
+   font-family: "Cutive Mono", monospace;
 }
 .kicker a { text-decoration: none; }
 h2.headline { font-weight: 700; line-height: 1.08; margin: 0 0 8px; }
@@ -102,6 +120,9 @@ h3.headline { font-weight: 700; line-height: 1.15; margin: 0 0 6px; }
 .row-lead { display: grid; grid-template-columns: 2.1fr .9fr; gap: 28px; }
 .row-lead .lead h2 { font-size: clamp(34px, 4.5vw, 54px); }
 .row-lead .lead p { font-size: 20px; }
+.row-lead .lead p.source {
+  font-size: 16px;
+}
 .sidebar { border-left: 1px solid var(--rule-thin); padding-left: 24px; }
 .sidebar h3 { font-size: 20px; }
 .sidebar article { padding: 12px 0; border-bottom: 1px solid var(--rule-thin); }
@@ -192,3 +213,4 @@ h3.headline { font-weight: 700; line-height: 1.15; margin: 0 0 6px; }
   .site-footer .cols { grid-template-columns: 1fr; }
   .topbar { flex-wrap: wrap; }
 }
+
