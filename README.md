@@ -14,3 +14,5 @@ Homepage always shows the latest edition. Previous editions: `archive.html`, or 
 - `archive.html` — static archive page, reads `data/archive.json`.
 
 To add a day: add `news/YYYY-MM-DD.html`, append one line to `data/archive.json`. The homepage picks up the latest automatically.
+
+Published daily at 06:00 IST — WhatsApp gets the link only.
