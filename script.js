@@ -66,3 +66,11 @@ if (toggle) {
     })
     .catch(function () { load(new Date().toISOString().slice(0, 10)); });
 })();
+
+// PWA: register the service worker so the paper installs like an app
+// and opens offline with the last fetched edition.
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
