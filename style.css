@@ -123,6 +123,10 @@ h3.headline { font-weight: 700; line-height: 1.15; margin: 0 0 6px; }
 .row-lead .lead p.source {
   font-size: 16px;
 }
+.row-lead .lead p.kicker {
+  font-size: clamp(15px, 2.5vw, 20px);
+}
+
 .sidebar { border-left: 1px solid var(--rule-thin); padding-left: 24px; }
 .sidebar h3 { font-size: 20px; }
 .sidebar article { padding: 12px 0; border-bottom: 1px solid var(--rule-thin); }
